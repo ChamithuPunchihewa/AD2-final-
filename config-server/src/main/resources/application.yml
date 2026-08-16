@@ -1,0 +1,13 @@
+server:
+  port: 8888
+
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: native # We use native profile to read from local file system instead of a Git repository
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: file:///${user.dir}/config-repo # Points to the config-repo folder in the root directory

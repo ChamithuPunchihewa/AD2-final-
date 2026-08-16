@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  spms-user-db:
+    image: postgres:16-alpine
+    container_name: spms_user_db
+    environment:
+      POSTGRES_USER: spms_user
+      POSTGRES_PASSWORD: spms_password
+      POSTGRES_DB: spms_user_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - user_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  spms-vehicle-db:
+    image: postgres:16-alpine
+    container_name: spms_vehicle_db
+    environment:
+      POSTGRES_USER: spms_user
+      POSTGRES_PASSWORD: spms_password
+      POSTGRES_DB: spms_vehicle_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - vehicle_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  spms-parking-db:
+    image: postgres:16-alpine
+    container_name: spms_parking_db
+    environment:
+      POSTGRES_USER: spms_user
+      POSTGRES_PASSWORD: spms_password
+      POSTGRES_DB: spms_parking_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - parking_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  spms-payment-db:
+    image: postgres:16-alpine
+    container_name: spms_payment_db
+    environment:
+      POSTGRES_USER: spms_user
+      POSTGRES_PASSWORD: spms_password
+      POSTGRES_DB: spms_payment_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - payment_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  user_data:
+  vehicle_data:
+  parking_data:
+  payment_data:
